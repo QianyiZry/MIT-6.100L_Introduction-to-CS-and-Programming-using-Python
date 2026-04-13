@@ -1,0 +1,15 @@
+FileNotFoundError: [Errno 2] No such file or directory: 'words.txt'
+
+FileNotFoundError 报错，根本原因在于运行 Python 脚本时的“当前工作目录”（Current Working Directory）不是你的脚本文件所在的目录。
+你的 VS Code 终端显示的是：(base) PS C:\Users\zhao_>
+这表示，你当前所在的目录是 C:\Users\zhao_
+当你的 Python 代码中使用 open('words.txt', 'r') 这样的相对路径时，Python 不会去脚本文件所在的文件夹里找 words.txt。它会在“当前工作目录”里去寻找。
+
+方案一：在终端中切换到正确的目录 (推荐初学者掌握)
+在运行脚本之前，先在 VS Code 的终端里用 cd 命令切换到你的脚本所在的文件夹
+
+# 1. 切换到 D 盘
+D:
+# 2. 使用 cd 命令进入
+```脚本所在的文件夹 (如果路径包含中文或空格，最好用引号括起来)
+cd "d:\文件\计算机\Homework\MIT_6.100L\Problem_Set\mit6_100l_f22_ps2_code"
